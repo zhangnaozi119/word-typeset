@@ -1,0 +1,259 @@
+{
+  "default_template": "long_notice",
+  "page": {
+    "size": "A4",
+    "margin_top_cm": 2.54,
+    "margin_bottom_cm": 2.54,
+    "margin_left_cm": 3.17,
+    "margin_right_cm": 3.17
+  },
+  "_字号对照": "小2号=18pt 2号=22pt 3号=16pt 4号=14pt 小4号=12pt 5号=10.5pt 小5号=9pt",
+  "templates": {
+    "long_notice": {
+      "name": "学会通知（长文档）",
+      "desc": "适用于多页活动/会议通知。标题宋体加粗居中、一级标题黑体、正文宋体首行缩进。",
+      "page": { "margin_top_cm": 2.54, "margin_bottom_cm": 2.54, "margin_left_cm": 3.17, "margin_right_cm": 3.17 },
+      "roles": {
+        "title":      {"font":"宋体","size_pt":16,"bold":true, "align":"center","first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":12,"line_spacing":1.5,"desc":"文档标题"},
+        "h1":         {"font":"黑体","size_pt":14,"bold":false,"align":"left",  "first_line_indent_chars":0,"space_before_pt":6,"space_after_pt":6, "line_spacing":1.5,"desc":"一级标题（一、二、）"},
+        "h2":         {"font":"黑体","size_pt":12,"bold":false,"align":"left",  "first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":0, "line_spacing":1.5,"desc":"二级标题"},
+        "h3":         {"font":"黑体","size_pt":12,"bold":false,"align":"left",  "first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":0, "line_spacing":1.5,"desc":"三级标题"},
+        "body":       {"font":"宋体","size_pt":12,"bold":false,"align":"left",  "first_line_indent_chars":2,"space_before_pt":0,"space_after_pt":0, "line_spacing":1.5,"desc":"正文"},
+        "body_bold":  {"font":"宋体","size_pt":12,"bold":true, "align":"left",  "first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":0, "line_spacing":1.5,"desc":"带标签条目（主办单位：…）"},
+        "signature":  {"font":"宋体","size_pt":12,"bold":false,"align":"right", "first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":0, "line_spacing":1.5,"desc":"落款（机构/日期）"},
+        "attachment": {"font":"宋体","size_pt":12,"bold":false,"align":"left",  "first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":0, "line_spacing":1.5,"desc":"附件说明"},
+        "note":       {"font":"宋体","size_pt":12,"bold":true, "align":"left",  "first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":0, "line_spacing":1.5,"desc":"注释（注：…）"}
+      },
+      "rules": {
+        "title_mode": "first_nonempty",
+        "attachment_prefix": "附件",
+        "note_prefix": "注：",
+        "h1_regex": "^[一二三四五六七八九十百零]+、",
+        "h2_regex": "^[（(][一二三四五六七八九十]+[）)]|^\\d+\\.\\d+",
+        "h3_regex": "^[0-9]+[.、]",
+        "lead_label_regex": "^(主办|承办|协办|组委会|主任|执行主任|秘书长|副秘书长|组长|副组长|顾问|联系人|电话|手机|邮箱|邮件|微信|地址|邮编|备注|说明|报名).*：",
+        "signature_org_regex": ".*(委员会|学会|中心|公司|学校|大学|办公室|部|组|处|研究所)$",
+        "signature_date_regex": "\\d{4}年\\d{1,2}月\\d{1,2}日$",
+        "signature_align_right": true
+      }
+    },
+
+    "gov_notice": {
+      "name": "公文通知（一页·仿参考件）",
+      "desc": "照你那份一页参考件还原的公文风：标题方正小标宋、正文仿宋_GB2312、含主送机关；落款左缩进两字。",
+      "page": { "margin_top_cm": 2.54, "margin_bottom_cm": 2.54, "margin_left_cm": 3.17, "margin_right_cm": 3.17 },
+      "roles": {
+        "title":      {"font":"方正小标宋简体","size_pt":20,"bold":false,"align":"center","first_line_indent_chars":0,"space_before_pt":8,"space_after_pt":16,"line_spacing":1.0,"desc":"公文标题"},
+        "recipient":  {"font":"仿宋_GB2312","size_pt":16,"bold":false,"align":"left","first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":0,"line_spacing":1.5,"desc":"主送机关（各高校：）"},
+        "h1":         {"font":"黑体","size_pt":16,"bold":false,"align":"left",  "first_line_indent_chars":0,"space_before_pt":6,"space_after_pt":6,"line_spacing":1.5,"desc":"一级标题"},
+        "h2":         {"font":"黑体","size_pt":14,"bold":false,"align":"left",  "first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":0,"line_spacing":1.5,"desc":"二级标题"},
+        "h3":         {"font":"黑体","size_pt":14,"bold":false,"align":"left",  "first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":0,"line_spacing":1.5,"desc":"三级标题"},
+        "body":       {"font":"仿宋_GB2312","size_pt":16,"bold":false,"align":"left","first_line_indent_chars":2,"space_before_pt":0,"space_after_pt":0,"line_spacing":1.5,"desc":"正文"},
+        "body_bold":  {"font":"仿宋_GB2312","size_pt":16,"bold":true, "align":"left","first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":0,"line_spacing":1.5,"desc":"带标签条目"},
+        "signature":  {"font":"仿宋_GB2312","size_pt":16,"bold":false,"align":"left","first_line_indent_chars":2,"space_before_pt":0,"space_after_pt":0,"line_spacing":1.5,"desc":"落款（机构/日期）"},
+        "attachment": {"font":"仿宋_GB2312","size_pt":16,"bold":false,"align":"left","first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":0,"line_spacing":1.5,"desc":"附件说明"},
+        "note":       {"font":"仿宋_GB2312","size_pt":16,"bold":true, "align":"left","first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":0,"line_spacing":1.5,"desc":"注释"}
+      },
+      "rules": {
+        "title_mode": "first_nonempty",
+        "recipient_regex": "^[\\u4e00-\\u9fa5A-Za-z·]+：$",
+        "attachment_prefix": "附件",
+        "note_prefix": "注：",
+        "h1_regex": "^[一二三四五六七八九十百零]+、",
+        "h2_regex": "^[（(][一二三四五六七八九十]+[）)]|^\\d+\\.\\d+",
+        "h3_regex": "^[0-9]+[.、]",
+        "lead_label_regex": "^(主办|承办|协办|组委会|主任|执行主任|秘书长|副秘书长|组长|副组长|顾问|联系人|电话|手机|邮箱|邮件|微信|地址|邮编|备注|说明|报名).*：",
+        "signature_org_regex": ".*(委员会|学会|中心|公司|学校|大学|办公室|部|组|处|研究所)$",
+        "signature_date_regex": "\\d{4}年\\d{1,2}月\\d{1,2}日$",
+        "signature_align_right": false
+      }
+    },
+
+    "report": {
+      "name": "研究报告（长文档）",
+      "desc": "适用于测试报告/研究报告。封面与目录原样保留，从第一个一级标题起自动排版：黑体分级标题、宋体正文首行缩进2、图表题注居中、参考文献悬挂缩进。",
+      "page": {
+        "page_width_cm": 21.59,
+        "page_height_cm": 27.94,
+        "margin_top_cm": 2.5,
+        "margin_bottom_cm": 2.5,
+        "margin_left_cm": 2.8,
+        "margin_right_cm": 2.8
+      },
+      "roles": {
+        "title":       {"font":"微软雅黑","size_pt":26,"bold":true, "align":"center","first_line_indent_chars":0,"space_before_pt":0, "space_after_pt":0, "line_spacing":1.0,"desc":"封面主标题"},
+        "h1":          {"font":"黑体","size_pt":15,  "bold":true, "align":"left",  "first_line_indent_chars":0,"space_before_pt":10,"space_after_pt":4, "line_spacing":1.5,"desc":"一级标题（1　引言）"},
+        "h2":          {"font":"黑体","size_pt":13,  "bold":true, "align":"left",  "first_line_indent_chars":0,"space_before_pt":10,"space_after_pt":4, "line_spacing":1.5,"desc":"二级标题（1.1　…）"},
+        "h3":          {"font":"黑体","size_pt":11.5,"bold":true, "align":"left",  "first_line_indent_chars":0,"space_before_pt":10,"space_after_pt":4, "line_spacing":1.5,"desc":"三级标题（1.1.1　…）"},
+        "body":        {"font":"宋体","size_pt":12,  "bold":false,"align":"left",  "first_line_indent_chars":2,"space_before_pt":0, "space_after_pt":4, "line_spacing":1.5,"desc":"正文"},
+        "toc_title":   {"font":"黑体","size_pt":15,  "bold":true, "align":"center","first_line_indent_chars":0,"space_before_pt":24,"space_after_pt":0, "line_spacing":1.5,"desc":"目录标题（目　录）"},
+        "toc":         {"font":"宋体","size_pt":10.5,"bold":false,"align":"left",  "first_line_indent_chars":0,"space_before_pt":0, "space_after_pt":0, "line_spacing":1.4,"desc":"目录条目"},
+        "caption":     {"font":"黑体","size_pt":10.5,"bold":true, "align":"center","first_line_indent_chars":0,"space_before_pt":3, "space_after_pt":2, "line_spacing":1.5,"desc":"表题注（表 1-1　…）"},
+        "caption_fig": {"font":"黑体","size_pt":10,  "bold":true, "align":"center","first_line_indent_chars":0,"space_before_pt":0, "space_after_pt":8, "line_spacing":1.5,"desc":"图题注（图4-1: …）"},
+        "ref":         {"font":"宋体","size_pt":10,  "bold":false,"align":"left",  "first_line_indent_chars":0,"hanging_chars":2,"space_before_pt":0,"space_after_pt":3,"line_spacing":1.25,"desc":"参考文献（[1] …）"}
+      },
+      "rules": {
+        "title_mode": "none",
+        "skip_before_first_heading": true,
+        "toc_title_regex": "^目\\s*录$",
+        "toc_regex": "^.{1,80}\\t\\d+\\s*$",
+        "caption_regex": "^表\\s*\\d",
+        "caption_fig_regex": "^图\\s*\\d",
+        "ref_regex": "^\\[\\d+\\]",
+        "h1_regex": "^\\d{1,2}\\s*\\u3000",
+        "h2_regex": "^\\d{1,2}\\.\\d{1,2}\\s*\\u3000",
+        "h3_regex": "^\\d{1,2}\\.\\d{1,2}\\.\\d{1,2}\\s*\\u3000",
+        "signature_align_right": false
+      }
+    },
+
+    "ucas_thesis": {
+      "name": "国科大学位论文（硕/博通用）",
+      "desc": "依据《中国科学院大学研究生学位论文撰写规范指导意见》。A4、上下2.54/左右3.17cm；章标题黑体四号加粗居中(段前24磅/段后18磅)，节标题黑体小四，正文宋体小四1.5倍行距首行缩进2字符，图表题注宋体五号居中，参考文献宋体五号。封面、声明页原样保留。",
+      "page": {
+        "page_width_cm": 21.0,
+        "page_height_cm": 29.7,
+        "margin_top_cm": 2.54,
+        "margin_bottom_cm": 2.54,
+        "margin_left_cm": 3.17,
+        "margin_right_cm": 3.17,
+        "header_distance_cm": 1.5,
+        "footer_distance_cm": 1.5
+      },
+      "roles": {
+        "h1":          {"font":"黑体","size_pt":14,  "bold":true, "align":"center","first_line_indent_chars":0,"space_before_pt":24,"space_after_pt":18,"line_spacing":1.0,"desc":"章标题（第1章 引言／摘要／目录／参考文献／附录／致谢）"},
+        "h2":          {"font":"黑体","size_pt":12,  "bold":false,"align":"left",  "first_line_indent_chars":0,"space_before_pt":24,"space_after_pt":6, "line_spacing":1.0,"desc":"一级节标题（1.1 …）"},
+        "h3":          {"font":"黑体","size_pt":12,  "bold":false,"align":"left",  "first_line_indent_chars":0,"space_before_pt":12,"space_after_pt":6, "line_spacing":1.0,"desc":"二级节标题（1.1.1 …）"},
+        "h4":          {"font":"黑体","size_pt":12,  "bold":false,"align":"left",  "first_line_indent_chars":0,"space_before_pt":12,"space_after_pt":6, "line_spacing":1.0,"desc":"三级节标题（1.1.1.1 …）"},
+        "body":        {"font":"宋体","size_pt":12,  "bold":false,"align":"justify","first_line_indent_chars":2,"space_before_pt":0,"space_after_pt":0, "line_spacing":1.5,"desc":"正文（宋体小四，1.5倍行距）"},
+        "abstract":    {"font":"宋体","size_pt":12,  "bold":false,"align":"justify","first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":0, "line_spacing":1.5,"desc":"关键词行"},
+        "toc_title":   {"font":"黑体","size_pt":14,  "bold":true, "align":"center","first_line_indent_chars":0,"space_before_pt":24,"space_after_pt":18,"line_spacing":1.0,"desc":"目录标题（目 录）"},
+        "toc1":        {"font":"黑体","size_pt":14,  "bold":false,"align":"left",  "first_line_indent_chars":0,"space_before_pt":6,"space_after_pt":0,"line_spacing":1.0,"desc":"目录·章（第1章 …）"},
+        "toc2":        {"font":"黑体","size_pt":12,  "bold":false,"align":"left",  "first_line_indent_chars":0,"left_indent_chars":1,"space_before_pt":6,"space_after_pt":0,"line_spacing":1.0,"desc":"目录·一级节（左缩进1字符）"},
+        "toc3":        {"font":"黑体","size_pt":12,  "bold":false,"align":"left",  "first_line_indent_chars":0,"left_indent_chars":2,"space_before_pt":6,"space_after_pt":0,"line_spacing":1.0,"desc":"目录·二级节（左缩进2字符）"},
+        "ref":         {"font":"宋体","size_pt":10.5,"bold":false,"align":"justify","first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":0,"line_spacing":1.5,"desc":"参考文献条目（宋体五号）"},
+        "caption":     {"font":"宋体","size_pt":10.5,"bold":false,"align":"center","first_line_indent_chars":0,"space_before_pt":12,"space_after_pt":6,"line_spacing":1.5,"desc":"表序及表名（表上方居中，宋体五号）"},
+        "caption_fig": {"font":"宋体","size_pt":10.5,"bold":false,"align":"center","first_line_indent_chars":0,"space_before_pt":6,"space_after_pt":12,"line_spacing":1.5,"desc":"图序、图名、图注（图下方居中，宋体五号）"},
+        "table":       {"font":"宋体","size_pt":10.5,"bold":false,"desc":"表格内文字（宋体五号）"}
+      },
+      "rules": {
+        "title_mode": "none",
+        "skip_before_first_heading": true,
+        "front_matter_until_h1": false,
+        "h1_regex": "^(第\\s*\\d+\\s*章|摘\\s*要|Abstract|ABSTRACT|目\\s*录|参考文献|附\\s*录|致\\s*谢|作者简历|攻读学位期间)",
+        "h2_regex": "^\\d+\\.\\d+(?![.\\d])",
+        "h3_regex": "^\\d+\\.\\d+\\.\\d+(?![.\\d])",
+        "h4_regex": "^\\d+\\.\\d+\\.\\d+\\.\\d+(?![.\\d])",
+        "abstract_regex": "^(关键词|Key\\s*[Ww]ords?)\\s*[：:]",
+        "toc_title_regex": "^目\\s*录$",
+        "toc_regex": "^.{1,80}\\t\\d+\\s*$",
+        "toc1_regex": "^(第\\s*\\d+\\s*章|\\d+|附\\s*录|参考文献|致\\s*谢)[\\s\\u3000]",
+        "toc2_regex": "^\\d+\\.\\d+(?![\\d.])",
+        "toc3_regex": "^\\d+\\.\\d+\\.\\d+(?![\\d.])",
+        "ref_title_regex": "^参考文献$",
+        "caption_regex": "^表\\s*\\d",
+        "caption_fig_regex": "^图\\s*\\d",
+        "numbering_follow_body": true,
+        "signature_align_right": false
+      }
+    },
+
+    "ucas_master": {
+      "name": "国科大硕士学位论文",
+      "desc": "同「国科大学位论文」规范（硕士）。封面用国科大统一蓝色封面，由原稿保留（本工具不重排封面）。",
+      "inherits": "ucas_thesis"
+    },
+
+    "ucas_doctor": {
+      "name": "国科大博士学位论文",
+      "desc": "同「国科大学位论文」规范（博士）。封面用国科大统一红色封面，由原稿保留（本工具不重排封面）。",
+      "inherits": "ucas_thesis"
+    },
+
+    "gov_official": {
+      "name": "党政机关公文（GB/T 9704-2012）",
+      "desc": "依据《党政机关公文格式》GB/T 9704-2012。A4、上3.7/下3.5/左2.8/右2.6cm；标题二号方正小标宋居中，正文三号仿宋_GB2312、固定值28磅行距、首行缩进2字符；一/二/三/四级标题依次为黑体／楷体_GB2312／仿宋_GB2312／仿宋_GB2312；含主送机关、右空二字落款。含红头(发文机关标志)的公文会自动保留版头不动。",
+      "page": {
+        "page_width_cm": 21.0,
+        "page_height_cm": 29.7,
+        "margin_top_cm": 3.7,
+        "margin_bottom_cm": 3.5,
+        "margin_left_cm": 2.8,
+        "margin_right_cm": 2.6,
+        "footer_distance_cm": 2.5
+      },
+      "roles": {
+        "title":      {"font":"方正小标宋简体","size_pt":22,"bold":false,"align":"center","first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":0,"line_spacing_pt":36,"desc":"公文标题（二号方正小标宋，固定值36磅）"},
+        "recipient":  {"font":"仿宋_GB2312","size_pt":16,"bold":false,"align":"left","first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":0,"line_spacing_pt":28,"desc":"主送机关（居左顶格，三号仿宋）"},
+        "h1":         {"font":"黑体","size_pt":16,"bold":false,"align":"left","first_line_indent_chars":2,"space_before_pt":0,"space_after_pt":0,"line_spacing_pt":28,"desc":"一级标题「一、」（三号黑体）"},
+        "h2":         {"font":"楷体_GB2312","size_pt":16,"bold":false,"align":"left","first_line_indent_chars":2,"space_before_pt":0,"space_after_pt":0,"line_spacing_pt":28,"desc":"二级标题「（一）」（三号楷体_GB2312）"},
+        "h3":         {"font":"仿宋_GB2312","size_pt":16,"bold":false,"align":"left","first_line_indent_chars":2,"space_before_pt":0,"space_after_pt":0,"line_spacing_pt":28,"desc":"三级标题「1.」（三号仿宋）"},
+        "h4":         {"font":"仿宋_GB2312","size_pt":16,"bold":false,"align":"left","first_line_indent_chars":2,"space_before_pt":0,"space_after_pt":0,"line_spacing_pt":28,"desc":"四级标题「（1）」（三号仿宋）"},
+        "body":       {"font":"仿宋_GB2312","size_pt":16,"bold":false,"align":"justify","first_line_indent_chars":2,"space_before_pt":0,"space_after_pt":0,"line_spacing_pt":28,"desc":"正文（三号仿宋_GB2312，固定值28磅）"},
+        "signature":  {"font":"仿宋_GB2312","size_pt":16,"bold":false,"align":"right","first_line_indent_chars":0,"right_indent_chars":2,"space_before_pt":0,"space_after_pt":0,"line_spacing_pt":28,"desc":"发文机关署名／成文日期（右对齐、右空二字）"},
+        "attachment": {"font":"仿宋_GB2312","size_pt":16,"bold":false,"align":"left","first_line_indent_chars":2,"space_before_pt":0,"space_after_pt":0,"line_spacing_pt":28,"desc":"附件说明（左空二字）"},
+        "note":       {"font":"仿宋_GB2312","size_pt":16,"bold":false,"align":"left","first_line_indent_chars":2,"space_before_pt":0,"space_after_pt":0,"line_spacing_pt":28,"desc":"附注"},
+        "table":      {"font":"仿宋_GB2312","size_pt":16,"bold":false,"desc":"表格内文字（三号仿宋）"}
+      },
+      "rules": {
+        "title_mode": "first_nonempty",
+        "h1_regex": "^[一二三四五六七八九十]+、",
+        "h2_regex": "^[（(][一二三四五六七八九十]+[）)]",
+        "h3_regex": "^\\d+[.．](?!\\d)",
+        "h4_regex": "^[（(]\\d+[）)]",
+        "recipient_regex": "^[\\u4e00-\\u9fa5A-Za-z·、，]+[：:]$",
+        "attachment_prefix": "附件",
+        "note_prefix": "注：",
+        "signature_org_regex": ".*(委员会|政府|局|厅|部|委|办公室|公司|大学|学院|中心|协会|学会|指挥部|支队|大队)$",
+        "signature_date_regex": "\\d{4}年\\d{1,2}月\\d{1,2}日$",
+        "skip_leading_regex": "^(.*文件$|.*〔\\d{4}〕\\d+号$|\\d{6}$|特急|加急|机密|秘密|绝密)",
+        "skip_leading_limit": 8,
+        "signature_align_right": true,
+        "numbering_follow_body": true
+      }
+    },
+
+    "academic_paper": {
+      "name": "学术论文（GB/T 7713.2-2022）",
+      "desc": "依据《学术论文编写规则》GB/T 7713.2-2022 附录B字号表。中文题名小2号黑体，作者小4号楷体，单位小5号宋体；摘要/关键词小5号仿宋；章标题小4号黑体、节标题5号黑体；正文5号宋体首行缩进2字符；图表题注小5号黑体；参考文献小5号宋体。作者/单位行按前置部分启发式识别，请核对。",
+      "page": {
+        "page_width_cm": 21.0,
+        "page_height_cm": 29.7,
+        "margin_top_cm": 2.54,
+        "margin_bottom_cm": 2.54,
+        "margin_left_cm": 3.17,
+        "margin_right_cm": 3.17
+      },
+      "roles": {
+        "title":       {"font":"黑体","size_pt":18,  "bold":false,"align":"center","first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":12,"line_spacing":1.5,"desc":"中文题名（小2号黑体）"},
+        "author":      {"font":"楷体","size_pt":12,  "bold":false,"align":"center","first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":6, "line_spacing":1.5,"desc":"作者姓名（小4号楷体）"},
+        "affiliation": {"font":"宋体","size_pt":9,   "bold":false,"align":"center","first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":12,"line_spacing":1.5,"desc":"工作单位及通信方式（小5号宋体）"},
+        "abstract":    {"font":"仿宋","size_pt":9,   "bold":false,"align":"justify","first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":0,"line_spacing":1.5,"desc":"摘要／关键词（小5号仿宋）"},
+        "h1":          {"font":"黑体","size_pt":12,  "bold":false,"align":"left",  "first_line_indent_chars":0,"space_before_pt":12,"space_after_pt":6,"line_spacing":1.5,"desc":"章编号和标题（小4号黑体）"},
+        "h2":          {"font":"黑体","size_pt":10.5,"bold":false,"align":"left",  "first_line_indent_chars":0,"space_before_pt":9, "space_after_pt":3,"line_spacing":1.5,"desc":"节编号和标题（5号黑体）"},
+        "h3":          {"font":"黑体","size_pt":10.5,"bold":false,"align":"left",  "first_line_indent_chars":0,"space_before_pt":6, "space_after_pt":3,"line_spacing":1.5,"desc":"三级标题（5号黑体）"},
+        "h4":          {"font":"黑体","size_pt":10.5,"bold":false,"align":"left",  "first_line_indent_chars":0,"space_before_pt":6, "space_after_pt":3,"line_spacing":1.5,"desc":"四级标题（5号黑体）"},
+        "body":        {"font":"宋体","size_pt":10.5,"bold":false,"align":"justify","first_line_indent_chars":2,"space_before_pt":0,"space_after_pt":0,"line_spacing":1.5,"desc":"正文（5号宋体，首行缩进2字符）"},
+        "caption":     {"font":"黑体","size_pt":9,   "bold":false,"align":"center","first_line_indent_chars":0,"space_before_pt":6, "space_after_pt":3,"line_spacing":1.5,"desc":"表格编号和标题（小5号黑体）"},
+        "caption_fig": {"font":"黑体","size_pt":9,   "bold":false,"align":"center","first_line_indent_chars":0,"space_before_pt":3, "space_after_pt":6,"line_spacing":1.5,"desc":"插图编号和标题（小5号黑体）"},
+        "ref":         {"font":"宋体","size_pt":9,   "bold":false,"align":"justify","first_line_indent_chars":0,"space_before_pt":0,"space_after_pt":0,"line_spacing":1.5,"desc":"参考文献内容（小5号宋体）"},
+        "table":       {"font":"宋体","size_pt":9,   "bold":false,"desc":"表格内容（小5号宋体）"}
+      },
+      "rules": {
+        "title_mode": "first_nonempty",
+        "front_matter_until_h1": true,
+        "author_regex": "^[\\u4e00-\\u9fa5]{2,4}(\\d+(?:[,，]\\d+)*)?(?:[，,、]\\s*[\\u4e00-\\u9fa5]{2,4}(\\d+(?:[,，]\\d+)*)?)*$",
+        "affiliation_regex": "^[（(]?[^。！？]{0,120}(大学|学院|研究院|研究所|实验室|科学院|医院|公司)[^。！？]{0,120}$",
+        "abstract_regex": "^(摘\\s*要|关键词|[Kk]ey\\s*[Ww]ords?|[Aa]bstract)\\s*[：:]",
+        "h1_regex": "^(参考文献|附\\s*录|\\d{1,2})([\\s\\u3000]|$)",
+        "h2_regex": "^\\d{1,2}\\.\\d{1,2}(?![.\\d])",
+        "h3_regex": "^\\d{1,2}\\.\\d{1,2}\\.\\d{1,2}(?![.\\d])",
+        "ref_title_regex": "^参考文献$",
+        "caption_regex": "^表\\s*\\d",
+        "caption_fig_regex": "^图\\s*\\d",
+        "numbering_follow_body": true,
+        "signature_align_right": false
+      }
+    }
+  }
+}

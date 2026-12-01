@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>中国心理学会 · 自动排版工作台</title>
+<style>
+  :root{
+    --ink:#222; --line:#d9d9d9; --bg:#fafafa; --accent:#9e1f1f;
+    --accent2:#b34b4b; --soft:#f3f0ec; --muted:#777;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Songti SC","SimSun","Noto Serif CJK SC",serif;
+       color:var(--ink);background:var(--bg);line-height:1.7}
+  header{border-bottom:3px double var(--accent);padding:22px 28px 14px;
+         background:#fff}
+  header h1{margin:0;font-size:24px;letter-spacing:2px;color:var(--accent)}
+  header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+  main{max-width:880px;margin:0 auto;padding:24px 20px 60px}
+  .card{border:1px solid var(--line);background:#fff;border-radius:4px;
+        margin-bottom:18px;overflow:hidden}
+  .card>summary{padding:14px 18px;cursor:pointer;font-weight:bold;
+       border-bottom:1px solid var(--line);background:var(--soft);
+       list-style:none;font-size:15px;letter-spacing:1px}
+  .card>summary::-webkit-details-marker{display:none}
+  .card .body{padding:16px 18px}
+  label.fld{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+  select{width:100%;padding:9px 10px;font-size:15px;font-family:inherit;
+         border:1px solid var(--line);border-radius:4px;background:#fff}
+  #tplDesc{margin-top:8px;font-size:13px;color:var(--muted)}
+  .legend{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+  .legend span{border:1px solid var(--line);border-radius:12px;
+       padding:2px 10px;font-size:12px;background:var(--soft)}
+  #drop{border:2px dashed var(--accent2);border-radius:8px;padding:34px 20px;
+        text-align:center;color:var(--muted);background:#fff;transition:.15s;
+        cursor:pointer}
+  #drop.hover{border-color:var(--accent);background:#fdf6f6;color:var(--accent)}
+  #drop b{color:var(--accent)}
+  .hint{font-size:12px;color:var(--muted);margin-top:10px}
+  #status{margin-top:16px;font-size:14px;min-height:22px}
+  #status.busy{color:#b8860b}
+  #status.ok{color:#1a7a1a}
+  #status.err{color:var(--accent)}
+  .result{display:none;border:1px solid var(--line);border-radius:4px;
+          padding:16px 18px;background:#fff}
+  .result h3{margin:0 0 8px;font-size:16px;color:var(--accent)}
+  .dl{display:inline-block;margin-top:10px;padding:9px 18px;background:var(--accent);
+      color:#fff;text-decoration:none;border-radius:4px;font-size:14px;letter-spacing:1px}
+  .dl:hover{background:var(--accent2)}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+  th{background:var(--soft)}
+  .pill{padding:1px 8px;border-radius:10px;background:var(--soft);
+        border:1px solid var(--line);font-size:12px}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+  code{background:var(--soft);padding:1px 5px;border-radius:3px}
+</style>
+</head>
+<body>
+<header>
+  <h1>中国心理学会 · 自动排版工作台</h1>
+  <p>选模板 → 拖入 / 点击 / 粘贴 Word → 自动套用样式 → 另存为带时间戳的新版</p>
+</header>
+
+<main>
+  <details class="card" open>
+    <summary>① 选择排版类型</summary>
+    <div class="body">
+      <label class="fld" for="tpl">排版模板</label>
+      <select id="tpl"></select>
+      <div id="tplDesc"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </details>
+
+  <details class="card" open>
+    <summary>② 放入要排版的文档</summary>
+    <div class="body">
+      <div id="drop">
+        <div>把 <b>Word 文档</b> 拖到这里，或 <b>点击选择</b>，也可直接 <b>粘贴(Ctrl+V)</b></div>
+        <div class="hint">支持 <code>.docx</code> 与 <code>.doc</code>（.doc 需本机已装 WPS/Word）。文件放入后自动排版。</div>
+      </div>
+      <input type="file" id="file" accept=".docx,.doc" hidden />
+      <div id="status"></div>
+    </div>
+  </details>
+
+  <div class="result" id="result">
+    <h3 id="resTitle">排版完成</h3>
+    <div id="resMeta"></div>
+    <a class="dl" id="dlBtn" href="#">下载新版（带时间戳）</a>
+    <div id="distWrap"></div>
+  </div>
+
+  <details class="card">
+    <summary>③ 段落角色预览（可选）</summary>
+    <div class="body">
+      <p class="hint">排版前可先预览每段会被判定成什么角色；下方列表实时更新。</p>
+      <table id="prevTable">
+        <thead><tr><th>角色</th><th>字体</th><th>字号</th><th>对齐</th><th>内容</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </details>
+</main>
+
+<footer>排版规则来自中国心理学会通知样例反推 · 引擎 typeset.py</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const ALIGN = {left:"左",center:"居中",right:"右",justify:"两端"};
+let templates = [];
+
+async function loadTemplates(){
+  const r = await fetch("/api/templates");
+  templates = await r.json();
+  const sel = $("#tpl");
+  sel.innerHTML = templates.map(t=>`<option value="${t.key}">${t.name}</option>`).join("");
+  sel.onchange = showTpl;
+  showTpl();
+}
+function showTpl(){
+  const t = templates.find(x=>x.key===$("#tpl").value) || templates[0];
+  $("#tplDesc").textContent = t.desc;
+  // 轻量图例：从引擎约定给出关键样式（不依赖后端逐字段下发）
+  const legend = {
+    long_notice:["标题 宋体16 居中","一级 黑体14","正文 宋体12 缩进2","落款 右对齐"],
+    gov_notice:["标题 方正小标宋20 居中","主送机关 仿宋16","正文 仿宋16 缩进2","落款 仿宋16"],
+    report:["封面/目录 原样保留","一级 黑体15 加粗","二级 黑体13","三级 黑体11.5","正文 宋体12 缩进2","图表题注 黑体居中","参考文献 宋体10 悬挂"],
+    ucas_thesis:["封面/声明 原样保留","章标题 黑体四号加粗居中","节标题 黑体小四","正文 宋体小四 缩进2","图表题注 宋体五号居中","参考文献 宋体五号"],
+    ucas_master:["按国科大硕士规范","封面 蓝色 · 原稿保留"],
+    ucas_doctor:["按国科大博士规范","封面 红色 · 原稿保留"],
+    gov_official:["上3.7/下3.5/左2.8/右2.6cm","标题 二号小标宋 居中","正文 三号仿宋 固定值28磅","一/二/三/四级：黑体/楷体/仿宋/仿宋","主送机关 顶格","落款 右空二字"],
+    academic_paper:["题名 小2号黑体 居中","作者 小4号楷体","单位 小5号宋体","摘要/关键词 小5号仿宋","章标题 小4号黑体","正文 5号宋体 缩进2","参考文献 小5号宋体"]
+  }[t.key] || [];
+  $("#legend").innerHTML = legend.map(x=>`<span>${x}</span>`).join("");
+}
+
+function setStatus(msg, cls=""){
+  const s = $("#status");
+  s.textContent = msg; s.className = cls;
+}
+
+function handleFile(file){
+  if(!file){ return; }
+  const name = file.name.toLowerCase();
+  if(!name.endsWith(".docx") && !name.endsWith(".doc")){
+    setStatus("❌ 仅支持 .docx / .doc 文件", "err"); return;
+  }
+  const fd = new FormData();
+  fd.append("file", file);
+  fd.append("template", $("#tpl").value);
+  setStatus("⏳ 正在排版「" + file.name + "」…", "busy");
+  fetch("/api/typeset", {method:"POST", body: fd})
+    .then(r=>r.json().then(j=>({ok:r.ok, j})))
+    .then(({ok,j})=>{
+      if(!ok || !j.ok){
+        setStatus("❌ " + (j.error||"排版失败"), "err"); return;
+      }
+      setStatus("✅ 完成，已生成带时间戳的新版", "ok");
+      showResult(j);
+      loadPreview(file);
+    })
+    .catch(e=> setStatus("❌ 网络/服务错误：" + e, "err"));
+}
+
+function showResult(j){
+  const box = $("#result");
+  box.style.display = "block";
+  $("#resTitle").textContent = "排版完成 · " + j.template;
+  $("#resMeta").innerHTML =
+    `源文件：<code>${j.filename.replace("_已排版_"+j.time,"").replace("_已排版","")}</code>　|　`+
+    `新文件名：<code>${j.filename}</code>　|　生成时间：${j.time}`;
+  const btn = $("#dlBtn");
+  btn.href = "/api/download/" + j.token;
+  btn.setAttribute("download", j.filename);
+  // 自动触发一次下载
+  const a = document.createElement("a");
+  a.href = btn.href; a.download = j.filename; document.body.appendChild(a);
+  setTimeout(()=>a.click(), 300);
+  document.body.removeChild(a);
+
+  const d = j.distribution || {};
+  const html = "<p class='hint'>角色分布：" +
+    Object.entries(d).map(([k,v])=>`<span class="pill">${k} ×${v}</span>`).join(" ") +
+    "</p>";
+  $("#distWrap").innerHTML = html;
+}
+
+async function loadPreview(file){
+  const fd = new FormData();
+  fd.append("file", file);
+  fd.append("template", $("#tpl").value);
+  try{
+    const r = await fetch("/api/preview", {method:"POST", body:fd});
+    const j = await r.json();
+    if(!j.ok) return;
+    const tb = $("#prevTable tbody");
+    tb.innerHTML = j.preview.slice(0,40).map(p=>
+      `<tr><td><span class="pill">${p.role}</span></td><td>${p.font}</td>`+
+      `<td>${p.size}pt${p.bold?" · 粗":""}</td><td>${ALIGN[p.align]||p.align}</td>`+
+      `<td>${p.text}</td></tr>`).join("");
+  }catch(e){}
+}
+
+// 交互绑定
+const drop = $("#drop");
+drop.onclick = ()=> $("#file").click();
+$("#file").onchange = e=> handleFile(e.target.files[0]);
+["dragenter","dragover"].forEach(ev=> drop.addEventListener(ev, e=>{
+  e.preventDefault(); drop.classList.add("hover"); }));
+["dragleave","drop"].forEach(ev=> drop.addEventListener(ev, e=>{
+  e.preventDefault(); drop.classList.remove("hover"); }));
+drop.addEventListener("drop", e=>{
+  const f = e.dataTransfer.files[0]; handleFile(f); });
+document.addEventListener("paste", e=>{
+  const f = [...(e.clipboardData?.files||[])][0];
+  if(f) handleFile(f);
+});
+
+loadTemplates();
+</script>
+</body>
+</html>
