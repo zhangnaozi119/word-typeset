@@ -89,7 +89,8 @@ select,input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line
   <a class="logo" href="../../index.html"><span class="logo-mark">脑</span><span>长脑子<small data-i18n="site_sub">CHANGNAOZI · PERSONAL SITE</small></span></a>
   <div class="nav-links">
     <a href="../../index.html" data-i18n="nav_home">首页</a><a href="../../brain/index.html" data-i18n="nav_website">网站</a>
-    <a href="../../books/index.html" data-i18n="nav_books">书库</a><a href="../index.html" class="active" data-i18n="nav_software">软件</a>
+    <a href="../../books/index.html" data-i18n="nav_books">书库</a>
+    <a href="../../knowledge/index.html" data-i18n="nav_knowledge">知识库</a><a href="../index.html" class="active" data-i18n="nav_software">软件</a>
     <a href="../../hardware/index.html" data-i18n="nav_hardware">硬件</a><a href="../../business/index.html" data-i18n="nav_business">思路</a>
   </div>
   <div class="nav-tools"><button class="tool" data-theme-toggle>☾ 深色</button>
@@ -146,8 +147,8 @@ window.CFG = /*CFG_PLACEHOLDER*/;
 (function(){
   'use strict';
   var I18N={
-    zh:{eyebrow:'在线工具 · Word',h1:'Word 自动排版工作台',lead:'上传 Word 文档，选择模板，浏览器内直接完成排版并下载新版。8 套规范：公文、论文、报告、通知——无需安装、文件不上传服务器。',s1:'① 选择排版规范',l_tpl:'模板',l_scope:'处理范围',opt_cover:'保留封面与原样式',opt_num:'自动编号跟随正文',opt_report:'显示段落角色预览',s2:'② 上传并排版',drop1:'拖入 Word 文件或点击选择',drop2:'支持 .docx（.doc 需先另存为 .docx）',s3:'完整版 · 本地工作台',s3d:'在线版实现核心排版（字体/字号/加粗/对齐/缩进/行距/页边距）。完整版额外支持 .doc→.docx 转换、页码与目录域、文件夹监视模式与自定义模板编辑，下载解压后运行启动器即可（需本机已安装 Python）。',gh:'下载完整工具包（.zip） ↓',gh2:'查看源码 →',foot:'长脑子 · 软件模块 · 所有处理均在本机浏览器完成',ready:'就绪 · 等待文件',reading:'读取文档…',classifying:'识别段落角色…',styling:'写入样式…',packing:'打包文档…',done:'排版完成',fail:'排版失败',dl:'下载排版结果',roles:'段落角色分布',tplinfo:'依据',desc:'说明',src_top:'查看在线工具的源码 →'},
-    en:{eyebrow:'Online tool · Word',h1:'Word Auto Typeset',lead:'Upload a Word document, pick a template, and typeset it right in your browser. Eight standards: official documents, theses, reports, notices — no install, no server upload.',s1:'① Pick a standard',l_tpl:'Template',l_scope:'Scope',opt_cover:'Keep cover and original styles',opt_num:'Auto numbering follows body',opt_report:'Show paragraph role preview',s2:'② Upload & typeset',drop1:'Drop a Word file or click to select',drop2:'Supports .docx (save .doc as .docx first)',s3:'Full version · Local workbench',s3d:'The online version covers core typesetting (font, size, bold, alignment, indent, line spacing, margins). The full version adds .doc→.docx conversion, page numbers and TOC fields, folder-watch mode and editable templates — download, unzip and run the launcher (Python required).',gh:'Download full toolkit (.zip) ↓',gh2:'View source →',foot:'Chang Naozi · Software · All processing stays in your browser',ready:'Ready · waiting for a file',reading:'Reading document…',classifying:'Classifying paragraphs…',styling:'Writing styles…',packing:'Packing document…',done:'Typeset complete',fail:'Typeset failed',dl:'Download result',roles:'Paragraph role distribution',tplinfo:'Based on',desc:'Description',src_top:'View the source of this online tool →'}
+    zh:{eyebrow:'在线工具 · Word',h1:'Word 自动排版工作台',lead:'上传 Word 文档，选择模板，浏览器内直接完成排版并下载新版。8 套规范：公文、论文、报告、通知——无需安装、文件不上传服务器。',s1:'① 选择排版规范',l_tpl:'模板',l_scope:'处理范围',opt_cover:'保留封面与原样式',opt_num:'自动编号跟随正文',opt_report:'显示段落角色预览',s2:'② 上传并排版',drop1:'拖入 Word 文件或点击选择',drop2:'支持 .docx（.doc 需先另存为 .docx）',s3:'完整版 · 本地工作台',s3d:'在线版实现核心排版（字体/字号/加粗/对齐/缩进/行距/页边距）。完整版额外支持 .doc→.docx 转换、页码与目录域、文件夹监视模式与自定义模板编辑，下载解压后运行启动器即可（需本机已安装 Python）。',gh:'下载完整工具包（.zip） ↓',gh2:'查看源码 →',foot:'长脑子 · 软件模块 · 所有处理均在本机浏览器完成',ready:'就绪 · 等待文件',reading:'读取文档…',classifying:'识别段落角色…',styling:'写入样式…',packing:'打包文档…',done:'排版完成',fail:'排版失败',dl:'下载排版结果',err_empty:'文件是空的（0 字节），请确认文件已完整保存后重试。',err_ole:'这是旧版 .doc 或受密码保护的 Word 文档，浏览器无法直接读取。请在 WPS / Word 中「另存为 .docx」（若已加密请先去掉密码）再上传。',err_notzip:'这个文件的扩展名虽是 .docx，但内容不是 Word 文档（可能是改名后的其它文件）。请用 Word / WPS 打开后重新另存为 .docx。',err_nodoc:'这个压缩包里没有 word/document.xml，不是 Word 文档（可能是 .xlsx / .pptx 改了后缀）。请确认文件类型。',err_corrupt:'文件已损坏或不完整，无法解析。请重新下载/导出该文档后再试。',roles:'段落角色分布',tplinfo:'依据',desc:'说明',src_top:'查看在线工具的源码 →'},
+    en:{eyebrow:'Online tool · Word',h1:'Word Auto Typeset',lead:'Upload a Word document, pick a template, and typeset it right in your browser. Eight standards: official documents, theses, reports, notices — no install, no server upload.',s1:'① Pick a standard',l_tpl:'Template',l_scope:'Scope',opt_cover:'Keep cover and original styles',opt_num:'Auto numbering follows body',opt_report:'Show paragraph role preview',s2:'② Upload & typeset',drop1:'Drop a Word file or click to select',drop2:'Supports .docx (save .doc as .docx first)',s3:'Full version · Local workbench',s3d:'The online version covers core typesetting (font, size, bold, alignment, indent, line spacing, margins). The full version adds .doc→.docx conversion, page numbers and TOC fields, folder-watch mode and editable templates — download, unzip and run the launcher (Python required).',gh:'Download full toolkit (.zip) ↓',gh2:'View source →',foot:'Chang Naozi · Software · All processing stays in your browser',ready:'Ready · waiting for a file',reading:'Reading document…',classifying:'Classifying paragraphs…',styling:'Writing styles…',packing:'Packing document…',done:'Typeset complete',fail:'Typeset failed',dl:'Download result',err_empty:'The file is empty (0 bytes). Make sure it was saved completely and try again.',err_ole:'This is a legacy .doc or a password-protected Word file, which the browser cannot read directly. Open it in Word / WPS and "Save As .docx" (remove the password first), then upload again.',err_notzip:'The file ends with .docx but is not a Word document (likely another file type renamed). Open it in Word / WPS and re-save as .docx.',err_nodoc:'This archive has no word/document.xml, so it is not a Word document (maybe an .xlsx / .pptx with a changed extension).',err_corrupt:'The file is corrupted or incomplete and cannot be parsed. Re-export the document and try again.',roles:'Paragraph role distribution',tplinfo:'Based on',desc:'Description',src_top:'View the source of this online tool →'}
   };
   function lang(){ try{return document.documentElement.getAttribute('lang')==='en'?'en':'zh';}catch(e){return 'zh';} }
   function tr(k){ return I18N[lang()][k]||I18N.zh[k]||k; }
@@ -404,10 +405,18 @@ window.CFG = /*CFG_PLACEHOLDER*/;
     setStatus(tr('reading')); setProg(8);
     try{
       var buf=await file.arrayBuffer();
+      if(!buf.byteLength) throw new Error('ERR_EMPTY');
+      var h=new Uint8Array(buf,0,Math.min(8,buf.byteLength));
+      var isOle=(h[0]===0xD0&&h[1]===0xCF&&h[2]===0x11&&h[3]===0xE0);
+      var isZip=(h[0]===0x50&&h[1]===0x4B);
+      if(isOle) throw new Error('ERR_OLE');
+      if(!isZip) throw new Error('ERR_NOTZIP');
       setStatus(tr('classifying')); setProg(22);
-      var zip=await JSZip.loadAsync(buf);
+      var zip;
+      try{ zip=await JSZip.loadAsync(buf); }
+      catch(_e){ throw new Error('ERR_CORRUPT'); }
       var docFile=zip.file('word/document.xml');
-      if(!docFile) throw new Error('document.xml not found');
+      if(!docFile) throw new Error('ERR_NODOC');
       var xml=await docFile.async('string');
       setStatus(tr('styling')); setProg(48);
       var tpl=window.CFG.templates.filter(function(x){return x.key===tplSel.value;})[0];
@@ -435,7 +444,14 @@ window.CFG = /*CFG_PLACEHOLDER*/;
       } else report.style.display='none';
       setTimeout(hideProg,600);
     }catch(e){
-      setStatus('<span class="err">'+tr('fail')+'：'+esc(e.message||e)+'</span>');
+      var m=String(e.message||e||'');
+      var tip=m==='ERR_EMPTY'?tr('err_empty')
+        :m==='ERR_OLE'?tr('err_ole')
+        :m==='ERR_NOTZIP'?tr('err_notzip')
+        :m==='ERR_NODOC'?tr('err_nodoc')
+        :m==='ERR_CORRUPT'?tr('err_corrupt')
+        :m;
+      setStatus('<span class="err">'+tr('fail')+'：'+esc(tip)+'</span>');
       hideProg();
     }
   }
